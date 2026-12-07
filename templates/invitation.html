@@ -10,7 +10,7 @@
 
     <meta
       name="theme-color"
-      content="#244b3c"
+      content="#380B19"
     />
 
     <meta
@@ -24,7 +24,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23244b3c'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='39' fill='%23e8d4a0'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23380B19'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='39' fill='%23D4AF77'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
     />
 
     <!-- Google Fonts -->
@@ -49,11 +49,11 @@
       html,
       body {
         margin: 0;
-        background: #14281f;
+        background: #380B19;
       }
 
       body.invitation-closed {
-        background: #14281f;
+        background: #380B19;
         overflow: hidden;
       }
 
@@ -63,15 +63,20 @@
       }
 
       .env-preview {
-        display: none !important;
+        display: none;
       }
     </style>
 
     <!-- Main Invitation CSS -->
     <link
       rel="stylesheet"
-      href="/invitation.css"
+      href="/invitation.css?v=royal-burgundy-1"
     />
+
+    <!-- Versioned URLs bypass previously cached artwork and styles. -->
+    <link rel="preload" as="image" href="/envelope-paper-bride.webp?v=royal-burgundy-1" fetchpriority="high" />
+    <link rel="preload" as="image" href="/wax-seal.webp?v=royal-burgundy-1" />
+    <link rel="preload" as="image" href="/floral-invitation.webp?v=royal-burgundy-1" />
   
   <!-- WhatsApp / Social Share Preview -->
   <meta property="og:type" content="website">
@@ -124,17 +129,16 @@
         </span>
 
         <!-- Envelope Panels -->
-        <span class="env-panel left"></span>
-        <span class="env-panel right"></span>
+        <span class="env-panel left" aria-hidden="true"></span>
+        <span class="env-panel right" aria-hidden="true"></span>
 
         <!-- Wax Seal -->
         <span class="seal">
-          <img
-            src="/wax-seal.webp"
-            alt="Urooj and Meraj wax seal"
-            width="170"
-            height="170"
-          />
+          <!-- Alpha bounds of the 1254px source: x429 y414, 395 × 425.
+               Crop only the transparent padding; keep the seal's proportions. -->
+          <svg class="seal-art" viewBox="429 414 395 425" role="img" aria-label="Urooj and Meraj wax seal">
+            <image href="/wax-seal.webp?v=royal-burgundy-1" width="1254" height="1254" />
+          </svg>
         </span>
 
         <!-- Seal Glow -->
@@ -183,10 +187,11 @@
         aria-label="Wedding invitation"
       >
         <div class="card">
+          <div class="invitation-copy">
 
           <div class="wedding-ayah" lang="ar" dir="rtl">
               <p class="ayah-arabic">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
-              <span class="ayah-reference">Surah An-Naba • 78:8</span>
+              <span class="ayah-reference" lang="en" dir="ltr">Surah An-Naba • 78:8</span>
             </div>
 
           <div class="eyebrow walima-hosts">
@@ -224,6 +229,7 @@
             aria-hidden="true"
           >
             ✦
+          </div>
           </div>
         </div>
 
@@ -434,7 +440,7 @@
 
     <!-- Main Invitation JavaScript -->
     <script
-      src="/invitation.js"
+      src="/invitation.js?v=royal-burgundy-1"
       defer
     ></script>
   

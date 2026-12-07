@@ -1,5 +1,4 @@
 const intro = document.getElementById("intro");
-const stage = document.getElementById("curtain-stage");
 const music = document.getElementById("music-toggle");
 
 const audio = new Audio("/bismila.mp3?v=1");
@@ -174,7 +173,6 @@ function shower() {
    INVITATION OPENING
 ========================================================= */
 
-let openingSequence = false;
 
 document.getElementById("open").onclick = () => {
   if (intro.classList.contains("opening")) return;
@@ -202,16 +200,16 @@ document.getElementById("open").onclick = () => {
       ".hero .walima-invite, " +
       ".hero .walima-names, " +
       ".hero .walima-blessing, " +
-      ".hero .card > .ornament"
+      ".hero .ornament"
     );
 
-    setTimeout(() => {
+    if (!reduced) setTimeout(() => {
       heroItems.forEach((item, index) => {
         item.animate(
           [
             {
               opacity: 0,
-              translate: "100px 0"
+              translate: "0 18px"
             },
             {
               opacity: 1,
@@ -219,14 +217,14 @@ document.getElementById("open").onclick = () => {
             }
           ],
           {
-            duration: 1600,
-            delay: index * 450,
+            duration: 900,
+            delay: index * 140,
             easing: "cubic-bezier(.22,.8,.3,1)",
             fill: "both"
           }
         );
       });
-    }, reduced ? 50 : 1500);
+    }, 1000);
     intro.classList.add("doors-opening");
   }, reduced ? 20 : 550);
 
@@ -245,7 +243,7 @@ document.getElementById("open").onclick = () => {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
-  }, reduced ? 100 : 2550);
+  }, reduced ? 100 : 2700);
 };
 
 /* =========================================================
@@ -288,6 +286,7 @@ function tick() {
   }
 }
 
+tick();
 setInterval(tick, 1000);
 
 
@@ -352,6 +351,13 @@ let moves = 0;
 function paint() {
   if (scratched) return;
 
+  const previous = document.createElement("canvas");
+  if (moves > 0 && c.width && c.height) {
+    previous.width = c.width;
+    previous.height = c.height;
+    previous.getContext("2d").drawImage(c, 0, 0);
+  }
+
   const b =
     c.getBoundingClientRect();
 
@@ -379,6 +385,11 @@ function paint() {
   );
 
 
+  if (previous.width && moves > 0) {
+    ctx.drawImage(previous, 0, 0, b.width, b.height);
+    return;
+  }
+
   const g =
     ctx.createLinearGradient(
       0,
@@ -389,17 +400,17 @@ function paint() {
 
   g.addColorStop(
     0,
-    "#b9c79b"
+    "#800020"
   );
 
   g.addColorStop(
     0.4,
-    "#5b7951"
+    "#591426"
   );
 
   g.addColorStop(
     1,
-    "#254735"
+    "#380B19"
   );
 
 
@@ -420,8 +431,8 @@ function paint() {
   ) {
     ctx.fillStyle =
       i % 3
-        ? "#d4c18c55"
-        : "#fff5d955";
+        ? "#D4AF7755"
+        : "#FFF5E755";
 
     ctx.fillRect(
       Math.random() *
@@ -440,7 +451,7 @@ function paint() {
     "center";
 
   ctx.fillStyle =
-    "#fff3d2";
+    "#FFF5E7";
 
 
   ctx.font =
@@ -477,7 +488,7 @@ function paint() {
 let celebrationPlayed = false;
 
 function celebrationBurst() {
-  if (celebrationPlayed) return;
+  if (celebrationPlayed || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   celebrationPlayed = true;
 
   const layer = document.createElement("div");
@@ -485,11 +496,11 @@ function celebrationBurst() {
   layer.setAttribute("aria-hidden", "true");
 
   const colors = [
-    "#c5a059",
-    "#e8d3a2",
-    "#244b3c",
-    "#ffffff",
-    "#b89968"
+    "#D4AF77",
+    "#D4AF77",
+    "#591426",
+    "#FFF5E7",
+    "#D4AF77"
   ];
 
   const shapes = ["square", "circle", "strip"];
@@ -555,7 +566,12 @@ function celebrationBurst() {
 }
 
 function reveal() {
+  if (scratched) return;
   scratched = true;
+  document.getElementById("revealed-date").removeAttribute("aria-hidden");
+  document.getElementById("reveal").setAttribute("aria-expanded", "true");
+  document.getElementById("reveal").textContent = "Date revealed";
+  document.getElementById("reveal-status").textContent = "Our celebration: 10 January 2027";
 
   c.hidden = true;
 
@@ -577,8 +593,6 @@ function erase(e) {
   if (!down) return;
 
   e.preventDefault();
-
-  scratched = true;
 
   const r =
     c.getBoundingClientRect();
@@ -726,42 +740,42 @@ if (revealButton) {
 const celebratedEvents = new Set();
 
 function eventCelebrationBurst(event) {
-  if (!event?.id || celebratedEvents.has(event.id)) return;
+  if (!event?.id || celebratedEvents.has(event.id) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const themes = {
     "event-nikkah": [
-      "#244b3c",
-      "#c5a059",
-      "#e8d3a2",
-      "#fcfbf8"
+      "#591426",
+      "#D4AF77",
+      "#D4AF77",
+      "#FFF5E7"
     ],
 
     "event-mehndi": [
-      "#68734a",
-      "#d6a72c",
-      "#e8c766",
-      "#f4df9b"
+      "#800020",
+      "#591426",
+      "#D4AF77",
+      "#FFF5E7"
     ],
 
     "event-baraat": [
-      "#713b3b",
-      "#9b5555",
-      "#c5a059",
-      "#f0d9a6"
+      "#591426",
+      "#800020",
+      "#D4AF77",
+      "#FFF5E7"
     ],
 
     "event-walima": [
-      "#245443",
-      "#3d7862",
-      "#c5a059",
-      "#f2dfb7"
+      "#380B19",
+      "#800020",
+      "#D4AF77",
+      "#FFF5E7"
     ],
 
     "event-rukhsati": [
-      "#7a1f35",
-      "#9b4055",
-      "#c5a059",
-      "#f2dfb7"
+      "#800020",
+      "#591426",
+      "#D4AF77",
+      "#FFF5E7"
     ]
   };
 
@@ -901,7 +915,7 @@ if (
                   [
                     {
                       opacity: 0,
-                      translate: "100px 0"
+                      translate: "0 18px"
                     },
                     {
                       opacity: 1,
@@ -909,8 +923,8 @@ if (
                     }
                   ],
                   {
-                    duration: 1600,
-                    delay: index * 450,
+                    duration: 900,
+                    delay: index * 140,
                     easing: "cubic-bezier(.22,.8,.3,1)",
                     fill: "both"
                   }
@@ -944,7 +958,7 @@ if (
                   [
                     {
                       opacity: 0,
-                      translate: "-100px 0"
+                      translate: "0 18px"
                     },
                     {
                       opacity: 1,
@@ -952,8 +966,8 @@ if (
                     }
                   ],
                   {
-                    duration: 1400,
-                    delay: index * 220,
+                    duration: 850,
+                    delay: index * 100,
                     easing: "cubic-bezier(.22,.8,.3,1)",
                     fill: "both"
                   }
@@ -975,7 +989,7 @@ if (
                   [
                     {
                       opacity: 0,
-                      translate: "100px 0"
+                      translate: "0 18px"
                     },
                     {
                       opacity: 1,
@@ -983,8 +997,8 @@ if (
                     }
                   ],
                   {
-                    duration: 1600,
-                    delay: index * 450,
+                    duration: 900,
+                    delay: index * 140,
                     easing: "cubic-bezier(.22,.8,.3,1)",
                     fill: "both"
                   }

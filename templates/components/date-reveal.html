@@ -15,7 +15,7 @@
 
   <div class="scratch-wrap scratch-medallion">
 
-    <div class="medallion-content">
+    <div class="medallion-content" id="revealed-date" aria-hidden="true">
 
       <span class="medallion-ornament" aria-hidden="true">
         ❦
@@ -45,5 +45,10 @@
     ></canvas>
 
   </div>
+
+  <button class="reveal-button" id="reveal" type="button" aria-controls="revealed-date" aria-expanded="false">
+    Reveal the date
+  </button>
+  <p class="reveal-status" id="reveal-status" role="status"></p>
 
 </section>
