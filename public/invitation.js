@@ -156,6 +156,8 @@ function reveal() {
   revealed = true;
   scratching = false;
   canvas.hidden = true;
+  document.querySelector(".story").hidden = false;
+  document.getElementById("events").hidden = false;
   document.getElementById("revealed-date").removeAttribute("aria-hidden");
   revealButton.setAttribute("aria-expanded", "true");
   revealButton.textContent = "Date revealed";
