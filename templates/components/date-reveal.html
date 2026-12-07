@@ -1,54 +1,32 @@
-<section class="scratch-section">
-
-  <div class="eyebrow">
+<section aria-labelledby="scratch-title" class="scratch-section" id="date-reveal">
+<div class="eyebrow">
     A little surprise
   </div>
-
-  <h2 class="section-title">
+<h2 class="section-title" id="scratch-title">
     Scratch to reveal
   </h2>
-
-  <p class="section-copy">
+<p class="section-copy">
     A special date is waiting beneath.
     Gently scratch to reveal our celebration.
   </p>
+<div class="scratch-wrap scratch-medallion">
+<div aria-hidden="true" class="medallion-content" id="revealed-date">
 
-  <div class="scratch-wrap scratch-medallion">
-
-    <div class="medallion-content" id="revealed-date" aria-hidden="true">
-
-      <span class="medallion-ornament" aria-hidden="true">
-        ❦
-      </span>
-
-      <span class="heart-caption">
+<span class="heart-caption">
         WITH LOVE
       </span>
-
-      <strong id="reveal-date">
+<strong id="reveal-date">
         10 JANUARY 2027
       </strong>
-
-      <span id="reveal-label">
+<span id="reveal-label">
         OUR CELEBRATION
       </span>
 
-      <span class="medallion-ornament medallion-ornament-bottom" aria-hidden="true">
-        ❦
-      </span>
-
-    </div>
-
-    <canvas
-      id="scratch"
-      aria-label="Scratch to reveal our celebration date"
-    ></canvas>
-
-  </div>
-
-  <button class="reveal-button" id="reveal" type="button" aria-controls="revealed-date" aria-expanded="false">
+</div>
+<canvas aria-label="Scratch to reveal our celebration date" id="scratch"></canvas>
+</div>
+<button aria-controls="revealed-date" aria-expanded="false" class="reveal-button" id="reveal" type="button">
     Reveal the date
   </button>
-  <p class="reveal-status" id="reveal-status" role="status"></p>
-
+<p class="reveal-status" id="reveal-status" role="status"></p>
 </section>

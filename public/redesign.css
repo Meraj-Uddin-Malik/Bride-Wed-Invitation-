@@ -1,3 +1,2 @@
-/* Compatibility entry point. The complete Royal Burgundy theme is maintained in
-   invitation.css; this file must not introduce a second set of overrides. */
-@import url("/invitation.css?v=royal-burgundy-1");
+/* Compatibility entry point. Component styles live in invitation.css. */
+@import url("/invitation.css?v=royal-2");

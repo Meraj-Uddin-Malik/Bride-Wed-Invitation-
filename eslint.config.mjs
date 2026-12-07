@@ -11,6 +11,11 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "dist/**",
+    ".output/**",
+    ".netlify/**",
+    ".vinext/**",
+    "outputs/**",
     "next-env.d.ts",
   ]),
   {
