@@ -48,6 +48,7 @@ next-env.d.ts
 site.tar.gz
 
 # Build / cache
+.output/
 .next/
 dist/
 build/

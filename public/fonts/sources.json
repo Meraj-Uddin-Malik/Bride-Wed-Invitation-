@@ -1,0 +1,44 @@
+[
+  {
+    "family": "Amiri",
+    "subset": "arabic",
+    "source": "https://fonts.gstatic.com/s/amiri/v30/J7aRnpd8CGxBHpUrtLMA7w.woff2",
+    "file": "amiri-arabic.woff2",
+    "bytes": 108560
+  },
+  {
+    "family": "Amiri",
+    "subset": "latin",
+    "source": "https://fonts.gstatic.com/s/amiri/v30/J7aRnpd8CGxBHpUutLM.woff2",
+    "file": "amiri-latin.woff2",
+    "bytes": 19544
+  },
+  {
+    "family": "Cinzel",
+    "subset": "latin",
+    "source": "https://fonts.gstatic.com/s/cinzel/v26/8vIJ7ww63mVu7gt79mT7.woff2",
+    "file": "cinzel-latin.woff2",
+    "bytes": 25904
+  },
+  {
+    "family": "Cormorant Garamond",
+    "subset": "latin",
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "file": "cormorant-garamond-latin.woff2",
+    "bytes": 37640
+  },
+  {
+    "family": "Great Vibes",
+    "subset": "latin",
+    "source": "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XFiaQ.woff2",
+    "file": "great-vibes-latin.woff2",
+    "bytes": 42800
+  },
+  {
+    "family": "Jost",
+    "subset": "latin",
+    "source": "https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4g.woff2",
+    "file": "jost-latin.woff2",
+    "bytes": 26576
+  }
+]
